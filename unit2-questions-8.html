@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسئلة الوحدة الثانية: الخوارزميات والبرمجة | زد علمك</title>
+<style>
+:root {
+    --green: #287a45;
+    --green-light: #e8f5e9;
+    --pink-light: #fff0f3;
+    --text: #263238;
+    --border: #d8e2dc;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f5f8f6;
+    color: var(--text);
+    line-height: 1.9;
+}
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+header {
+    background: var(--green);
+    color: white;
+    padding: 22px 15px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+header h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+header p {
+    margin: 0;
+    font-size: 17px;
+}
+h2 {
+    color: var(--green);
+    border-right: 5px solid var(--green);
+    padding-right: 12px;
+    margin-top: 30px;
+    font-size: 22px;
+}
+h3 {
+    color: #245f3a;
+    margin-top: 18px;
+}
+.question {
+    background: var(--pink-light);
+    border: 1px solid #f2d5dc;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+.answer {
+    background: var(--green-light);
+    border: 1px solid #c9e4ce;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 8px 0 22px;
+}
+.answer p:first-child {
+    margin-top: 0;
+}
+.answer p:last-child {
+    margin-bottom: 0;
+}
+.answer ul, .answer ol {
+    padding-right: 25px;
+}
+.code-line {
+    background: #fff;
+    border: 1px solid #dce8df;
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin: 7px 0;
+}
+.sub-question {
+    font-weight: bold;
+    margin-top: 16px;
+}
+.lesson-image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 16px auto;
+    border-radius: 10px;
+    border: 1px solid #d5ded8;
+}
+.read-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: 18px 0;
+}
+button {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 17px;
+    font-size: 15px;
+    cursor: pointer;
+}
+button:hover {
+    background: #1d6035;
+}
+footer {
+    text-align: center;
+    color: #66756c;
+    margin-top: 35px;
+    padding: 18px 8px;
+    border-top: 1px solid var(--border);
+}
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    header h1 {
+        font-size: 21px;
+    }
+    h2 {
+        font-size: 19px;
+    }
+    .question, .answer {
+        padding: 12px;
+    }
+    button {
+        flex: 1 1 40%;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <h1>أسئلة الوحدة الثانية: الخوارزميات والبرمجة</h1>
+    <p>المهارات الرقمية - الصف الثامن</p>
+</header>
+
+<div class="read-controls">
+    <button onclick="readPage()">قراءة الصفحة</button>
+    <button onclick="speechSynthesis.pause()">إيقاف مؤقت</button>
+    <button onclick="speechSynthesis.resume()">متابعة القراءة</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+<h2>أقيم تعلمي</h2>
+
+<div class="question">
+    السؤال الأول: أوضح المقصود بالمصطلحات الآتية:
+</div>
+<div class="answer">
+    <p><strong>المقطع البرمجي:</strong></p>
+    <p>مجموعة من اللبنات البرمجية المرتبة معًا لتنفيذ مهمة أو عمل معين.</p>
+
+    <p><strong>الجمل الشرطية:</strong></p>
+    <p>جمل برمجية تستخدم لاتخاذ قرار وتنفيذ أوامر معينة إذا تحقق شرط محدد.</p>
+
+    <p><strong>الكائن:</strong></p>
+    <p>شخصية أو صورة أو عنصر في المشروع يمكن برمجته وتنفيذ الأوامر عليه.</p>
+
+    <p><strong>حلقة «كرر باستمرار»:</strong></p>
+    <p>حلقة تستخدم لتكرار مجموعة من الأوامر بشكل مستمر دون توقف حتى يتم إيقاف البرنامج.</p>
+</div>
+
+<div class="question">
+    السؤال الثاني: أحدد اللبنة البرمجية المناسبة لتنفيذ كل أمر من الأوامر الآتية في سكراتش، مبينًا نوعها.
+</div>
+<div class="answer">
+    <p class="sub-question">1. تحريك الكائن 20 خطوة للأمام عند الضغط على السهم الأيمن.</p>
+    <div class="code-line">لبنة «عند ضغط مفتاح السهم الأيمن» - نوعها الأحداث.</div>
+    <div class="code-line">ثم لبنة «تحرك 20 خطوة» - نوعها الحركة.</div>
+
+    <p class="sub-question">2. تغيير لون الكائن عند النقر عليه.</p>
+    <div class="code-line">لبنة «عند نقر هذا الكائن» - نوعها الأحداث.</div>
+    <div class="code-line">ثم لبنة «غير تأثير اللون بمقدار...» - نوعها المظاهر.</div>
+
+    <p class="sub-question">3. توقف البرنامج عند ملامسة الكائن حافة الشاشة.</p>
+    <div class="code-line">لبنة «إذا كان يلامس الحافة؟» - نوعها التحكم.</div>
+    <div class="code-line">ثم لبنة «أوقف الكل» - نوعها التحكم.</div>
+
+    <p class="sub-question">4. تشغيل صوت معين عندما يتم النقر على العلم الأخضر.</p>
+    <div class="code-line">لبنة «عند النقر على العلم الأخضر» - نوعها الأحداث.</div>
+    <div class="code-line">ثم لبنة «شغل الصوت...» - نوعها الصوت.</div>
+
+    <p class="sub-question">5. تكرار تحريك الكائن للأعلى والأسفل باستمرار.</p>
+    <div class="code-line">لبنة «كرر باستمرار» - نوعها التحكم.</div>
+    <p>وداخلها لبنات الحركة لتحريك الكائن للأعلى والأسفل.</p>
+</div>
+
+<div class="question">
+    السؤال الخامس: اختر رمز الإجابة الصحيحة.
+</div>
+<div class="answer">
+    <p class="sub-question">1. فئة اللبنات التي نسعى إلى تغيير اتجاهها:</p>
+    <p>ج. الحركة</p>
+
+    <p class="sub-question">2. إلى فئة أي لبنة تنتمي لبنة «كرر (10) مرات»؟</p>
+    <p>ب. التحكم (Control)</p>
+
+    <p class="sub-question">3. المكان الذي يتم فيه عرض المثلثات:</p>
+    <p>أ. المرحلة</p>
+
+    <p class="sub-question">4. منطقة سكراتش التي تستخدم لقائمة الكائنات الحية (Sprites) تقع في:</p>
+    <p>ج. الجزء السفلي من الشاشة</p>
+
+    <p class="sub-question">5. لبنة «عندما أتلقى الرسالة 1» ولدت في فئة:</p>
+    <p>أ. الأحداث</p>
+
+    <h3>الإجابات للسؤال الخامس</h3>
+    <p>1- ج</p>
+    <p>2- ب</p>
+    <p>3- أ</p>
+    <p>4- ج</p>
+    <p>5- أ</p>
+</div>
+
+<h2>المهارات</h2>
+<p><strong>أوظف المهارات التي تعلمتها في الوحدة ومهارات التواصل والتفكير الناقد في الإجابة عن الأسئلة القادمة:</strong></p>
+
+<div class="question">
+    السؤال الأول: أكتب جميع التعديلات لكل البرنامج في ما يأتي:
+</div>
+<div class="answer">
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٨_٠٠٢٠٢٦.jpg" alt="صورة البرنامج المطلوب كتابة تعديلاته">
+</div>
+
+<div class="question">
+    السؤال الثاني: أملأ الفراغ في المقطعين البرمجيين الآتيين بما يتوافق مع وصف كل منهما:
+</div>
+<div class="answer">
+    <p class="sub-question">(1) تعيين ثلاثة أرقام عشوائية من (0–100)، ثم حساب معدلها وإظهار المعدل مع رسالة تشجيعية.</p>
+
+    <p><strong>الترتيب البرمجي يكون:</strong></p>
+    <div class="code-line">عند النقر على العلم الأخضر</div>
+    <div class="code-line">اجعل العدد (1) مساويًا لـ اختر عشوائيًا 0 إلى (100)</div>
+    <div class="code-line">اجعل العدد (2) مساويًا لـ اختر عشوائيًا 0 إلى (100)</div>
+    <div class="code-line">اجعل العدد (3) مساويًا لـ اختر عشوائيًا 0 إلى (100)</div>
+    <div class="code-line">اجعل المعدل مساويًا لـ (العدد 1 + العدد 2 + العدد 3) ÷ 3</div>
+    <div class="code-line">قل «المعدل» لمدة 2 ثانية</div>
+    <div class="code-line">قل «أحسنت! نتيجة رائعة!» لمدة 2 ثانية</div>
+
+    <p class="sub-question">(2) عند دخول الكرة إلى المرمى.</p>
+    <div class="code-line">عند النقر على العلم الأخضر</div>
+    <div class="code-line">كرر باستمرار</div>
+    <div class="code-line">إذا كان يلامس [المرمى]</div>
+    <div class="code-line">قل «لقد أحرزت هدفًا!» لمدة 2 ثانية</div>
+    <div class="code-line">غير نقاط اللاعب بمقدار 1</div>
+</div>
+
+<div class="question">
+    السؤال الثالث:
+</div>
+<div class="answer">
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٨_٠٠٢٤١٣.jpg" alt="صورة المقطع البرمجي">
+
+    <p class="sub-question">1. ما ناتج تنفيذ البرنامج؟</p>
+    <p>بما أن الكائن يتحرك ويلامس النجوم، تزداد قيمة المتغير بمقدار 1 عند لمس النجمة.</p>
+    <p>والناتج الظاهر يكون حسب عدد مرات ملامسة النجمة للكائن.</p>
+
+    <p class="sub-question">2. ما التغيير الذي سيحدث في كل حالة؟</p>
+
+    <p><strong>(أ) تغيير قيمة المتغير بمقدار 2 في كل مرة:</strong></p>
+    <p>بدل أن تزيد قيمة المتغير 1 عند كل مرة، ستزيد 2.</p>
+
+    <p><strong>(ب) تغيير حلقة «كرر باستمرار» إلى حلقة «كرر حتى»:</strong></p>
+    <p>لن يستمر البرنامج إلى ما لا نهاية؛ بل يتوقف التكرار عند تحقق الشرط الموجود في «كرر حتى».</p>
+
+    <p><strong>(ج) حذف لبنة الشرط «إذا»:</strong></p>
+    <p>ستنفذ الأوامر الموجودة داخلها دون التحقق من الشرط، وبالتالي لن يكون تنفيذها مرتبطًا بملامسة النجمة.</p>
+</div>
+
+<footer>
+    © 2026 زد علمك - جميع الحقوق محفوظة
+</footer>
+
+</div>
+
+<script>
+let speechUtterance;
+
+function readPage() {
+    stopReading();
+    const textContent = document.querySelector('.container').innerText;
+    speechUtterance = new SpeechSynthesisUtterance(textContent);
+    speechUtterance.lang = 'ar';
+    speechUtterance.rate = 0.9;
+    speechSynthesis.speak(speechUtterance);
+}
+
+function stopReading() {
+    speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
