@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبر نفسك - لبنات التحكم في سكراتش | زد علمك</title>
+<style>
+:root {
+    --green: #287a45;
+    --green-dark: #1d6035;
+    --pink: #fff0f3;
+    --pink-border: #f0d2da;
+    --correct: #e5f5e8;
+    --correct-border: #9bd0a5;
+    --wrong: #ffe8e8;
+    --wrong-border: #e6a1a1;
+    --text: #263238;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f5f8f6;
+    color: var(--text);
+    line-height: 1.8;
+}
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+header {
+    background: var(--green);
+    color: white;
+    text-align: center;
+    padding: 22px 12px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+header h1 {
+    margin: 0 0 7px;
+    font-size: 24px;
+}
+header p {
+    margin: 0;
+}
+.instructions {
+    background: white;
+    border: 1px solid #dce7df;
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 18px;
+}
+.progress {
+    background: #e0e9e2;
+    height: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--green);
+    transition: width .3s;
+}
+.question {
+    background: var(--pink);
+    border: 1px solid var(--pink-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+}
+.question h3 {
+    margin: 0 0 13px;
+    font-size: 17px;
+}
+.option {
+    display: block;
+    background: white;
+    border: 1px solid #eadde0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin: 9px 0;
+    cursor: pointer;
+    transition: background .2s;
+}
+.option:hover {
+    background: #fff9fa;
+}
+.option input {
+    margin-left: 8px;
+    accent-color: var(--green);
+}
+.option.correct {
+    background: var(--correct);
+    border: 2px solid var(--correct-border);
+}
+.option.wrong {
+    background: var(--wrong);
+    border: 2px solid var(--wrong-border);
+}
+.feedback {
+    margin-top: 10px;
+    font-weight: bold;
+}
+.correct-text {
+    color: #20733a;
+}
+.wrong-text {
+    color: #b32626;
+}
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 24px 0;
+}
+button {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 23px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background: var(--green-dark);
+}
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+#result {
+    display: none;
+    background: white;
+    border: 2px solid var(--green);
+    border-radius: 13px;
+    padding: 20px;
+    text-align: center;
+    margin: 22px 0;
+}
+#result h2 {
+    color: var(--green);
+    margin-top: 0;
+}
+.score {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--green);
+}
+footer {
+    text-align: center;
+    color: #68766d;
+    border-top: 1px solid #dce7df;
+    padding: 18px 5px;
+    margin-top: 30px;
+}
+@media(max-width:600px) {
+    body {
+        padding: 9px;
+    }
+    header h1 {
+        font-size: 20px;
+    }
+    .question {
+        padding: 12px;
+    }
+    .question h3 {
+        font-size: 16px;
+    }
+    button {
+        flex: 1 1 100%;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <h1>اختبر نفسك</h1>
+    <p>الدرس الخامس: لبنات التحكم في برمجية سكراتش</p>
+    <p>المهارات الرقمية - الصف الثامن</p>
+</header>
+
+<div class="instructions">
+    <strong>تعليمات الاختبار:</strong>
+    <ul>
+        <li>يتكون الاختبار من 10 أسئلة.</li>
+        <li>لكل سؤال علامة واحدة، ومجموع العلامات 10.</li>
+        <li>اختر إجابة واحدة لكل سؤال.</li>
+        <li>يجب الإجابة عن جميع الأسئلة قبل إنهاء الاختبار.</li>
+    </ul>
+    <div id="progressText">تمت الإجابة عن 0 من 10 أسئلة</div>
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+</div>
+
+<form id="quizForm">
+
+<div class="question" data-answer="0">
+    <h3>السؤال الأول: هو ترتيب الأوامر البرمجية بحيث تنفّذ واحدة تلو الأخرى وفق ترتيب محدد ومنطقي.</h3>
+    <label class="option"><input type="radio" name="q1" value="0"> التتابع</label>
+    <label class="option"><input type="radio" name="q1" value="1"> الجمل الشرطية</label>
+</div>
+
+<div class="question" data-answer="1">
+    <h3>السؤال الثاني: تستخدم لإضافة التفاعل في البرنامج، بحيث يتم تنفيذ أمر أو مجموعة أوامر عند تحقق الشرط.</h3>
+    <label class="option"><input type="radio" name="q2" value="0"> التتابع</label>
+    <label class="option"><input type="radio" name="q2" value="1"> الجمل الشرطية</label>
+</div>
+
+<div class="question" data-answer="1">
+    <h3>السؤال الثالث: نستخدم لإيقاف تنفيذ البرنامج مؤقتًا حتى تتحقق حالة معينة، وتعد مناسبة عندما يكون المطلوب تنفيذ حدث واحد فقط عند تحقق الشرط.</h3>
+    <label class="option"><input type="radio" name="q3" value="0"> لبنة "كرر حتى"</label>
+    <label class="option"><input type="radio" name="q3" value="1"> لبنة "انتظر حتى"</label>
+</div>
+
+<div class="question" data-answer="0">
+    <h3>السؤال الرابع: نستخدم لتكرار إجراء معين باستمرار حتى يتحقق شرط محدد؛ مما يجعلها مثالية في الحالات التي تتطلب تنفيذ أفعال متكررة في أثناء انتظار تحقق الشرط.</h3>
+    <label class="option"><input type="radio" name="q4" value="0"> لبنة "كرر حتى"</label>
+    <label class="option"><input type="radio" name="q4" value="1"> لبنة "انتظر حتى"</label>
+</div>
+
+<div class="question" data-answer="0">
+    <h3>السؤال الخامس: شرطًا يحدد تنفيذ مجموعة أوامر في حال تحققه، وعدم تنفيذ أي أوامر في حال عدم تحققه.</h3>
+    <label class="option"><input type="radio" name="q5" value="0"> لبنة "إذا ..."</label>
+    <label class="option"><input type="radio" name="q5" value="1"> لبنة "إذا ... وإلا..."</label>
+</div>
+
+<div class="question" data-answer="1">
+    <h3>السؤال السادس: تنفيذ مجموعة أوامر إذا تحقق الشرط، ومجموعة أخرى من الأوامر في حال عدم تحققه.</h3>
+    <label class="option"><input type="radio" name="q6" value="0"> لبنة "إذا ..."</label>
+    <label class="option"><input type="radio" name="q6" value="1"> لبنة "إذا ... وإلا..."</label>
+</div>
+
+<div class="question" data-answer="0">
+    <h3>السؤال السابع: نستخدم هذه الحلقة لتكرار الأوامر حتى يتحقق شرط معين.</h3>
+    <label class="option"><input type="radio" name="q7" value="0"> حلقة "كرر حتى" (Repeat Until)</label>
+    <label class="option"><input type="radio" name="q7" value="1"> حلقة "كرر باستمرار" (Forever)</label>
+</div>
+
+<div class="question" data-answer="1">
+    <h3>السؤال الثامن: تنفّذ الأوامر الموجودة داخلها بلا نهاية.</h3>
+    <label class="option"><input type="radio" name="q8" value="0"> حلقة "كرر حتى" (Repeat Until)</label>
+    <label class="option"><input type="radio" name="q8" value="1"> حلقة "كرر باستمرار" (Forever)</label>
+</div>
+
+<div class="question" data-answer="0">
+    <h3>السؤال التاسع: تستخدم لتكرار مجموعة أوامر لعدد محدد من المرات، وهي مناسبة إذا كان عدد التكرارات معلومًا مسبقًا.</h3>
+    <label class="option"><input type="radio" name="q9" value="0"> حلقة "كرر ... مرة" (Repeat)</label>
+    <label class="option"><input type="radio" name="q9" value="1"> حلقة "كرر باستمرار" (Forever)</label>
+</div>
+
+<div class="question" data-answer="0">
+    <h3>السؤال العاشر: من الضروري فحص البرنامج باستمرار للتأكد من صحته وضمان عمله كما هو متوقع.</h3>
+    <label class="option"><input type="radio" name="q10" value="0"> عبارة صحيحة</label>
+    <label class="option"><input type="radio" name="q10" value="1"> عبارة خاطئة</label>
+</div>
+
+<div class="buttons">
+    <button type="button" id="finishBtn" onclick="finishQuiz()">إنهاء الاختبار</button>
+</div>
+
+</form>
+
+<div id="result">
+    <h2>نتيجة الاختبار</h2>
+    <div class="score" id="score"></div>
+    <p id="message"></p>
+    <button type="button" onclick="restartQuiz()">إعادة الاختبار</button>
+</div>
+
+<footer>
+    © 2026 زد علمك - جميع الحقوق محفوظة
+</footer>
+
+</div>
+
+<script>
+const form = document.getElementById('quizForm');
+const questions = Array.from(document.querySelectorAll('.question'));
+const totalQuestions = questions.length;
+
+function updateProgress() {
+    let answered = 0;
+
+    questions.forEach((question, index) => {
+        if (form.querySelector('input[name="q' + (index + 1) + '"]:checked')) {
+            answered++;
+        }
+    });
+
+    document.getElementById('progressText').textContent =
+        'تمت الإجابة عن ' + answered + ' من ' + totalQuestions + ' أسئلة';
+
+    document.getElementById('progressBar').style.width =
+        (answered / totalQuestions * 100) + '%';
+}
+
+form.addEventListener('change', updateProgress);
+
+function finishQuiz() {
+    let answered = 0;
+
+    questions.forEach((question, index) => {
+        const selected = form.querySelector(
+            'input[name="q' + (index + 1) + '"]:checked'
+        );
+        if (selected) answered++;
+    });
+
+    if (answered !== totalQuestions) {
+        alert('يرجى الإجابة عن جميع الأسئلة قبل إنهاء الاختبار.');
+        return;
+    }
+
+    let score = 0;
+
+    questions.forEach((question, index) => {
+        const correctAnswer = question.dataset.answer;
+        const selected = form.querySelector(
+            'input[name="q' + (index + 1) + '"]:checked'
+        );
+
+        const options = question.querySelectorAll('.option');
+        const selectedValue = selected.value;
+
+        options.forEach((option, optionIndex) => {
+            const input = option.querySelector('input');
+
+            if (String(optionIndex) === correctAnswer) {
+                option.classList.add('correct');
+            }
+
+            if (input.checked && input.value !== correctAnswer) {
+                option.classList.add('wrong');
+            }
+
+            input.disabled = true;
+        });
+
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback';
+
+        if (selectedValue === correctAnswer) {
+            score++;
+            feedback.textContent = 'إجابة صحيحة ✓';
+            feedback.classList.add('correct-text');
+        } else {
+            feedback.textContent = 'إجابة خاطئة ✗ - الإجابة الصحيحة: ' +
+                options[Number(correctAnswer)].textContent.trim();
+            feedback.classList.add('wrong-text');
+        }
+
+        question.appendChild(feedback);
+    });
+
+    document.getElementById('score').textContent = score + ' / 10';
+
+    let message = '';
+    if (score === 10) {
+        message = 'ممتاز! أحسنت، جميع إجاباتك صحيحة.';
+    } else if (score >= 8) {
+        message = 'أحسنت! نتيجتك جيدة جدًا.';
+    } else if (score >= 5) {
+        message = 'نتيجة جيدة، واصل المراجعة والتدريب.';
+    } else {
+        message = 'حاول مراجعة الدرس ثم أعد الاختبار.';
+    }
+
+    document.getElementById('message').textContent = message;
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('finishBtn').disabled = true;
+    document.getElementById('result').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
+
+function restartQuiz() {
+    form.reset();
+
+    questions.forEach(question => {
+        question.querySelectorAll('.option').forEach(option => {
+            option.classList.remove('correct', 'wrong');
+            option.querySelector('input').disabled = false;
+        });
+
+        const feedback = question.querySelector('.feedback');
+        if (feedback) feedback.remove();
+    });
+
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('finishBtn').disabled = false;
+
+    updateProgress();
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
+</script>
+</body>
+</html>
