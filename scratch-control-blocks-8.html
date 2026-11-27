@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>لبنات التحكم في برمجية سكراتش للصف الثامن | زد علمك</title>
+<meta name="description" content="شرح درس لبنات التحكم في برمجية سكراتش للصف الثامن، التتابع والجمل الشرطية وحلقات التكرار وتصحيح الأخطاء البرمجية.">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f7f8fa;
+    color: #333;
+    line-height: 1.9;
+    margin: 0;
+    padding: 15px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 20px auto;
+}
+
+header {
+    background: #198754;
+    color: white;
+    text-align: center;
+    padding: 23px 12px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+.read-controls {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    text-align: center;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.05);
+}
+
+.read-controls button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    margin: 4px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    background: #198754;
+    color: white;
+}
+
+.read-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#readingStatus {
+    display: block;
+    color: #555;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.lesson-section {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.04);
+}
+
+.section-title {
+    background: #e8f5e9;
+    color: #176b3a;
+    padding: 12px 15px;
+    border-right: 5px solid #198754;
+    border-radius: 8px;
+    margin: 25px 0 15px;
+    font-size: 20px;
+}
+
+.question-title {
+    color: #176b3a;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 18px;
+}
+
+.activity {
+    background: #e7f3ff;
+    border-right: 5px solid #4285c5;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 18px 0;
+}
+
+.illumination {
+    background: #fff8cf;
+    border-right: 5px solid #d6b84a;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 18px 0;
+}
+
+.lesson-image {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    margin: 18px auto;
+    border-radius: 10px;
+}
+
+ul, ol {
+    padding-right: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    margin-top: 35px;
+    padding: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 9px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .lesson-section {
+        padding: 13px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .read-controls button {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>الدرس الخامس: لبنات التحكم في برمجية سكراتش</h1>
+    <p>Controls Blocks In Scratch</p>
+</header>
+
+<div class="read-controls">
+    <button type="button" id="startReading">▶ بدء القراءة</button>
+    <button type="button" id="pauseReading" disabled>⏸ إيقاف مؤقت</button>
+    <button type="button" id="resumeReading" disabled>▶ متابعة القراءة</button>
+    <button type="button" id="stopReading" disabled>⏹ إيقاف القراءة</button>
+    <span id="readingStatus">اضغط على بدء القراءة للاستماع إلى الدرس.</span>
+</div>
+
+<main id="lessonContent">
+
+<section class="lesson-section">
+
+<img class="lesson-image" src="images/IMG_٢٠٢٦١١١٨_٠٥٤١٢٨.jpg" alt="لبنات التحكم في سكراتش">
+
+<div class="section-title">التتابع (التسلسل)</div>
+
+<h2 class="question-title">وضح المقصود بالتتابع (التسلسل).</h2>
+
+<p>
+التتابع هو ترتيب الأوامر البرمجية بحيث تنفّذ واحدة تلو الأخرى وفق ترتيب محدد ومنطقي. يُعد التتابع أساسيًا لبرمجة الأحداث والأفعال التي تتطلب تسلسلًا منظمًا، مثل تنقل المراحل في لعبة، أو سرد أحداث قصة بطريقة تدريجية وواضحة.
+</p>
+
+<h3 class="question-title">مثال</h3>
+
+<p>
+الشكل يبين برنامجًا يعبر عن التتابع (التسلسل)، بحيث يبدأ الكائن بتنفيذ الأوامر البرمجية بالتتابع عند بدء اللعبة.
+</p>
+
+<p>
+أولًا، ينتقل إلى موقع عشوائي على الشاشة باستخدام لبنة "اذهب إلى موضع عشوائي". ثم عند النقر، يعرض رسالة "السلام عليكم" باستخدام لبنة "قل السلام عليكم". وأخيرًا، يقوم بتشغيل صوت باستخدام لبنة "شغّل الصوت ocean wave". يتم تنفيذ هذه الأوامر واحدة تلو الأخرى بشكل متسلسل؛ مما يعكس مفهوم التتابع في البرمجة.
+</p>
+
+<img class="lesson-image" src="images/IMG_٢٠٢٦١١١٨_٠٦٣٣٠٨.jpg" alt="مثال على التتابع في سكراتش">
+
+<div class="activity">
+    <h3 class="question-title">أصمم برنامجًا في برمجية سكراتش يتضمن الآتي:</h3>
+
+    <ul>
+        <li>يبدأ البرنامج بظهور كائن يلقي التحية، ثم ينتقل إلى موقع معين على الشاشة، ويعرض رسالة نصية توضح اسم اللعبة وهدفها.</li>
+        <li>نُظهر موسيقى تحفيزية لبدء اللعبة، يليها رسالة تحفيزية "لنبدأ اللعب".</li>
+        <li>أشارك صورة البرنامج.</li>
+    </ul>
+
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣١٣٣١.jpg" alt="صورة برنامج التتابع في سكراتش">
+</div>
+
+</section>
+
+<section class="lesson-section">
+
+<div class="section-title">الجمل الشرطية</div>
+
+<h2 class="question-title">وضح المقصود بالجمل الشرطية ووظيفتها.</h2>
+
+<p>
+تُستخدم الجمل الشرطية لإضافة التفاعل في البرنامج، بحيث يتم تنفيذ أمر أو مجموعة أوامر عند تحقق الشرط، وعدم تنفيذ شيء أو تنفيذ أوامر أخرى في حال عدم تحقق الشرط.
+</p>
+
+<img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣١٥٣٩.jpg" alt="الجمل الشرطية في سكراتش">
+
+<p>
+الشكل يبين برنامجًا يستخدم لبنة "انتظر حتى"، لتخبر البرنامج بالانتظار حتى يحدث التلامس بين الكائنين (السمكة) و(سمكة المنفاخ). ثم، بمجرد حدوث التلامس، يتغير مظهر السمكة، وتظهر عبارة "آخ!" لمدة ثانية.
+</p>
+
+<p>
+نجد في فئة التحكم في سكراتش عددًا من اللبنات الشرطية التي تتيح تعديل البرنامج بناءً على شروط معينة، كما هو مبين في الشكل.
+</p>
+
+<img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣١٧١٤.jpg" alt="لبنات التحكم الشرطية في سكراتش">
+
+<h3 class="question-title">اذكر لبنات التحكم.</h3>
+
+<ol>
+    <li>لبنة "انتظر حتى" أو لبنة "كرر حتى".</li>
+    <li>لبنة "إذا" ولبنة "إذا ... وإلا ...".</li>
+    <li>التكرار.</li>
+</ol>
+
+</section>
+
+<section class="lesson-section">
+
+<div class="section-title">استخدامات لبنة "انتظر حتى" ولبنة "كرر حتى"</div>
+
+<h3 class="question-title">وضح المقصود بلبنة "انتظر حتى".</h3>
+
+<p>
+تُستخدم لبنة "انتظر حتى" لإيقاف تنفيذ البرنامج مؤقتًا حتى تتحقق حالة معينة، وتُعد مناسبة عندما يكون المطلوب تنفيذ حدث واحد فقط عند تحقق الشرط.
+</p>
+
+<h3 class="question-title">وضح المقصود بلبنة "كرر حتى".</h3>
+
+<h3 class="question-title">استخدامات لبنة "كرر حتى"</h3>
+
+<p>
+لبنة "كرر حتى" تُستخدم لتكرار إجراء معين باستمرار حتى يتحقق شرط محدد؛ مما يجعلها مثالية في الحالات التي تتطلب تنفيذ أفعال متكررة في أثناء انتظار تحقق الشرط.
+</p>
+
+<img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣١٩٢٨.jpg" alt="لبنة انتظر حتى">
+
+<img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣٢١٠٩.jpg" alt="لبنة كرر حتى">
+
+<h3 class="question-title">حل النشاط</h3>
+
+<p><strong>الفرق الأساسي:</strong></p>
+
+<ul>
+    <li>انتظر حتى: ينتظر تحقق الشرط ثم يكمل البرنامج.</li>
+    <li>كرر حتى: يكرر الأوامر باستمرار حتى يتحقق الشرط.</li>
+</ul>
+
+<div class="activity">
+    <h3 class="question-title">نشاط</h3>
+
+    <p>أتعاون مع زملائي في المجموعة لتنفيذ ما يأتي:</p>
+
+    <ol>
+        <li>أنشئ مشروعًا جديدًا وأضيف كائن (Ben) وكائن (Ball).</li>
+        <li>أضيف اللبنات البرمجية التي تحقق الآتي:
+            <ul>
+                <li>نحرك الكائن نحو الكرة، وعند ملامستها تظهر رسالة "لقد وصلت" لمدة 2 ثانية.</li>
+                <li>تتحرك الكرة عند ملامستها الكائن 0 خطوة للأمام.</li>
+            </ul>
+        </li>
+        <li>أنفذ البرنامج وأتأكد من صحة المقاطع البرمجية.</li>
+        <li>أي اللبنات استخدمت لتحريك الكائن (Ben) نحو الكرة؟ ما الذي يحدث إذا وصلت الكرة إلى الحافة؟</li>
+        <li>أناقش زملائي في التحديات التي واجهتها، ونبحث في طريقة حلها ليكون البرنامج صحيحًا.</li>
+    </ol>
+
+    <p><strong>الحل:</strong></p>
+
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣٢٢٤٠.jpg" alt="حل نشاط تحريك الكائن نحو الكرة">
+</div>
+
+<h3 class="question-title">تكملة النشاط</h3>
+
+<p><strong>أي اللبنات استخدمت لتحريك Ben نحو الكرة؟</strong></p>
+
+<p>استخدمنا:</p>
+
+<ul>
+    <li>اتجه نحو [Ball].</li>
+    <li>تحرك (10) خطوات.</li>
+</ul>
+
+<p><strong>ماذا يحدث إذا وصلت الكرة إلى الحافة؟</strong></p>
+
+<p>
+إذا استمرت الكرة في الحركة، فإنها تصل إلى حافة المسرح وتتوقف عندها، ويمكن استخدام لبنة "إذا كنت عند الحافة، ارتد" لجعلها ترتد وتستمر بالحركة داخل المسرح.
+</p>
+
+<h3 class="question-title">التحدي والحل</h3>
+
+<p>
+من التحديات أن Ben قد يستمر بالحركة بعد وصوله للكرة؛ لذلك نستخدم:
+</p>
+
+<p>كرر حتى ملامس [Ball].</p>
+
+<p>
+وبمجرد أن يلامس الكرة، يتوقف عن الحركة ويظهر "لقد وصلت!".
+</p>
+
+</section>
+
+<section class="lesson-section">
+
+<div class="section-title">لبنة "إذا" ولبنة "إذا ... وإلا ..."</div>
+
+<h2 class="question-title">وضح المقصود بلبنة "إذا" ولبنة "إذا ... وإلا ..." واستخداماتهما.</h2>
+
+<p>
+نوع آخر من الجمل الشرطية في سكراتش، تتضمن لبنة "إذا" شرطًا يحدد تنفيذ مجموعة أوامر في حال تحققه، وعدم تنفيذ أي أوامر في حال عدم تحققه، أما لبنة "إذا ... وإلا ..." فيتم تنفيذ مجموعة أوامر إذا تحقق الشرط ومجموعة أخرى من الأوامر في حال عدم تحققه.
+</p>
+
+<div class="activity">
+    <h3 class="question-title">نشاط</h3>
+
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣٣١٤١.jpg" alt="نشاط الجمل الشرطية في سكراتش">
+
+    <p><strong>1. ما الذي يمكن أن يجعل الكائن يمنع المرور عبر الجدران؟</strong></p>
+
+    <p>نستخدم الجملة الشرطية «إذا» مع لبنة «ملامس للون؟».</p>
+
+    <p><strong>مثال:</strong></p>
+
+    <ul>
+        <li>عند ضغط مفتاح السهم الأيمن.</li>
+        <li>غيّر الموضع بمقدار 5.</li>
+        <li>إذا ملامس للون لون الجدار إذن.</li>
+        <li>غيّر الموضع بمقدار 5.</li>
+    </ul>
+
+    <p>
+    أي إذا لمس الكائن الجدار، يرجع للخلف ولا يستطيع المرور خلاله.
+    </p>
+
+    <p><strong>2. ماذا يجب أن يحدث إذا لمس الكائن الجدران؟</strong></p>
+
+    <p>
+    يجب أن يتوقف الكائن عن الحركة أو يعود إلى موضعه السابق، حتى لا يعبر الجدار.
+    </p>
+
+    <p><strong>3. كيف يمكن تغيير اتجاه الكائن؟</strong></p>
+
+    <p>
+    باستخدام لبنات اتجه نحو أو غيّر الاتجاه بمقدار، ويمكن ربطها بمفاتيح الأسهم:
+    </p>
+
+    <ul>
+        <li>السهم لأعلى - الاتجاه لأعلى.</li>
+        <li>السهم لأسفل - الاتجاه لأسفل.</li>
+        <li>السهم الأيمن - الاتجاه لليمين.</li>
+        <li>السهم الأيسر - الاتجاه لليسار.</li>
+    </ul>
+
+    <p><strong>4. كيف أستخدم الجمل الشرطية لبرمجة رسالة فوز أو صوت عند الوصول إلى نهاية المتاهة؟</strong></p>
+
+    <p>نستخدم:</p>
+
+    <p>إذا لامس اللون النهاية؟ إذن - قل «فزت!» لمدة 2 ثانية.</p>
+    <p>- شغّل صوت الفوز.</p>
+
+    <p>أو يمكن استخدام:</p>
+
+    <p>إذا ملامس نقطة النهاية؟ إذن</p>
+    <p>قل «مبروك لقد فزت!»</p>
+
+    <p><strong>5. كيف أستخدم العبارات الشرطية لبرمجة العقبات أو العناصر التي يجب جمعها؟</strong></p>
+
+    <p><strong>للعقبات:</strong></p>
+
+    <ul>
+        <li>إذا ملامس العقبة؟ إذن.</li>
+        <li>غيّر النقاط بمقدار 1.</li>
+        <li>أو ارجع إلى نقطة البداية.</li>
+    </ul>
+
+    <p><strong>وللعناصر التي يجب جمعها:</strong></p>
+
+    <ul>
+        <li>إذا ملامس العنصر؟ إذن.</li>
+        <li>غيّر النقاط بمقدار 1.</li>
+        <li>اختفِ.</li>
+    </ul>
+
+    <p><strong>الخلاصة:</strong></p>
+
+    <p>
+    أهم لبنة في هذا النشاط هي «إذا ... إذن» مع «ملامس للون؟» أو «ملامس للكائن؟»؛ لأنها تجعل اللعبة تستجيب للجدران والعقبات ونقطة النهاية.
+    </p>
+
+    <p>هنا انتهاء النشاط.</p>
+</div>
+
+<img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣٣٦٢٤.jpg" alt="مثال على الجمل الشرطية في سكراتش">
+
+</section>
+
+<section class="lesson-section">
+
+<div class="section-title">استخدامات لبنات التكرار</div>
+
+<h3 class="question-title">مثال على لبنات التكرار</h3>
+
+<p>
+أتخيل أنني أريد من الكائن في لعبتي أن يقول كلمة "مرحبًا" 5 مرات بشكل متتالٍ. إن المقطع البرمجي سيبدو كما هو ظاهر في الشكل (55). ولكن، ماذا لو أردت أن يكرر الكائن هذه الكلمة 100 مرة؟ فإن استخدام هذه الطريقة لن يكون عمليًا.
+</p>
+
+<p>
+جمل التكرار هي الحل في مثل هذه الحالات.
+</p>
+
+<h3 class="question-title">الفائدة من لبنات التكرار</h3>
+
+<ul>
+    <li>تعمل على تكرار تنفيذ مجموعة من الأوامر بشكل مستمر أو لعدد معين من المرات.</li>
+    <li>يساعد التكرار في تقليل عدد الأوامر البرمجية اللازمة ويجعل البرنامج أكثر فعالية وسهولة في التعديل.</li>
+</ul>
+
+<h3 class="question-title">أنواع حلقات التكرار في سكراتش</h3>
+
+<p>
+ضمن فئة "التحكم"، يمكنني رؤية 3 أنواع من الحلقات:
+</p>
+
+<ul>
+    <li>"كرر حتى".</li>
+    <li>"كرر [ ] مرة".</li>
+    <li>"كرر باستمرار".</li>
+</ul>
+
+<h3 class="question-title">وضح المقصود بلبنة كرر حتى.</h3>
+
+<p>
+حلقة "كرر حتى" (Repeat Until): تستخدم هذه الحلقة لتكرار الأوامر حتى يتحقق شرط معين.
+</p>
+
+<h3 class="question-title">وضح المقصود بلبنة حلقة "كرر باستمرار" (Forever) مع ذكر مثال.</h3>
+
+<p>
+حلقة "كرر باستمرار" تنفّذ الأوامر الموجودة داخلها بلا نهاية؛ مما يجعلها مثالية للعمليات المستمرة، مثل: إبقاء اللعبة قيد التشغيل، أو تحريك كائن باستمرار.
+</p>
+
+<img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣٣٩٥٤.jpg" alt="أنواع حلقات التكرار في سكراتش">
+
+</section>
+
+<section class="lesson-section">
+
+<div class="illumination">
+
+<div class="section-title">إضاءة</div>
+
+<h3 class="question-title">مفهوم الخلل البرمجي (Bug)</h3>
+
+<p>
+الخلل البرمجي هو أي خطأ أو عيب في المقطع البرمجي يؤدي إلى سلوك غير متوقع أو غير صحيح. ويُعد ظهور الأخطاء جزءًا طبيعيًا من عملية تطوير البرمجيات.
+</p>
+
+<h3 class="question-title">أهمية التعامل مع الأخطاء البرمجية:</h3>
+
+<p><strong>التعرف إلى الأخطاء وتصحيحها:</strong> يساعد اختبار الكود في حالات مختلفة على اكتشاف الأخطاء بسهولة.</p>
+
+<p><strong>تحسين مهاراتي البرمجية:</strong> عندما أتعلم كيفية حل المشكلات، أصبح أكثر احترافًا وثقة في تصميم مشروعاتي.</p>
+
+<p><strong>رفع جودة المشروعات:</strong> إزالة الأخطاء البرمجية يجعل برامجي تعمل بشكل صحيح وفعال.</p>
+
+<p>
+لذا يجب أن أتعامل مع الأخطاء البرمجية كفرص تعليمية، وأستخدم الأدوات المتاحة في سكراتش مثل لوحة التصحيح (Debugging) لمعرفة مكان الخطأ وإصلاحه.
+</p>
+
+</div>
+
+</section>
+
+<section class="lesson-section">
+
+<div class="section-title">أبحث</div>
+
+<p>
+أبحث في المواقع الإلكترونية الموثوقة على شبكة الإنترنت عن طرق يمكن من خلالها تسهيل عملية إيجاد الأخطاء البرمجية في الكود وتصحيحها، وأشاركها مع زملائي من خلال اللوح الرقمي التفاعلي.
+</p>
+
+<h3 class="question-title">1- أنشئ خطوة قابلة للتكرار (Reproducible Steps)</h3>
+
+<p>
+صف كيفية إعادة ظهور الخطأ خطوة بخطوة (المدخلات، الحالة، الترتيب).
+</p>
+
+<p>
+إن أمكن، حاول تقليص المدخلات إلى أصغر حالة تظهر المشكلة (Minimal Reproducible Example).
+</p>
+
+<h3 class="question-title">2- اقرأ رسائل الخطأ و Stack Trace بعناية</h3>
+
+<p>
+الـ Stack Trace يبين مكان الاستثناء والمسارات التي أدت إليه - ابدأ من آخر مدخل (Top of Stack) وتتبع للخلف.
+</p>
+
+<p>
+لاحظ نوع الاستثناء، والسطور والأقسام المعنية.
+</p>
+
+<h3 class="question-title">3- استخدم طباعة تسجيل منطقي (Logging/Print Statements)</h3>
+
+<p>
+أضف سجلات عند نقاط الدخول والخروج من الدوال، وعند تغير الحالات الحرجة. سجل المتغيرات المهمة والقيم المتوقعة.
+</p>
+
+<p>
+استخدم مستويات السجلات (DEBUG, INFO, WARN, ERROR) حتى نستطيع تفعيل أو إيقاف التفاصيل بسهولة.
+</p>
+
+<h3 class="question-title">4- استخدم أدوات تتبع الأخطاء (Debuggers)</h3>
+
+<p>
+ضع Breakpoints، وتابع القيم خطوة بخطوة، وراقب المتغيرات، ونفّذ الشيفرة سطرًا سطرًا، وجرب تغيير القيم أثناء التشغيل.
+</p>
+
+<p>
+أدوات شائعة:
+</p>
+
+<ul>
+    <li>IDE Debuggers (VS Code, PyCharm, IntelliJ).</li>
+    <li>JavaScript للـ Browser DevTools (Console/Source).</li>
+</ul>
+
+<h3 class="question-title">5- اختبر الوحدات تلقائيًا (Unit Tests) واصنع حالات اختبارية</h3>
+
+<p>
+اكتب اختبارات تُغطي السلوك الصحيح والحالات الحدية. اختبارات وحدات صغيرة تسهل تحديد مكان الانكسار عندما يتغير شيء.
+</p>
+
+<p>
+استخدم TDD أو ابدأ بكتابة اختبار يظهر الخطأ (Regression Test) قبل تصحيحه.
+</p>
+
+<h3 class="question-title">6- استخدم التحليل الستاتيكي والـ Linters</h3>
+
+<p>
+تكشف أدوات مثل ESLint, Flake8, SonarQube أخطاء نمطية ومشكلات محتملة قبل التشغيل (نوع البيانات، متغيرات غير مستخدمة، أخطاء شائعة).
+</p>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 زد علمك - جميع الحقوق محفوظة
+</footer>
+
+</div>
+
+<script>
+const startButton = document.getElementById("startReading");
+const pauseButton = document.getElementById("pauseReading");
+const resumeButton = document.getElementById("resumeReading");
+const stopButton = document.getElementById("stopReading");
+const statusElement = document.getElementById("readingStatus");
+
+let speechParts = [];
+let currentPart = 0;
+let isReading = false;
+let isPaused = false;
+let readingRun = 0;
+
+function prepareSpeech() {
+    const elements = document.querySelectorAll(
+        "#lessonContent p, #lessonContent h2, #lessonContent h3, #lessonContent li"
+    );
+
+    speechParts = [];
+
+    elements.forEach(element => {
+        const text = element.innerText.trim();
+
+        if (text) {
+            speechParts.push(text);
+        }
+    });
+}
+
+function updateButtons() {
+    startButton.disabled = isReading;
+    pauseButton.disabled = !isReading || isPaused;
+    resumeButton.disabled = !isReading || !isPaused;
+    stopButton.disabled = !isReading;
+}
+
+function speakNext(runId) {
+    if (runId !== readingRun || !isReading || isPaused) {
+        return;
+    }
+
+    if (currentPart >= speechParts.length) {
+        isReading = false;
+        isPaused = false;
+        statusElement.textContent = "اكتملت قراءة الدرس.";
+        updateButtons();
+        return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(
+        speechParts[currentPart]
+    );
+
+    utterance.lang = "ar";
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+
+    utterance.onend = function() {
+        if (runId !== readingRun || !isReading || isPaused) {
+            return;
+        }
+
+        currentPart++;
+        speakNext(runId);
+    };
+
+    utterance.onerror = function() {
+        if (runId !== readingRun) return;
+
+        currentPart++;
+
+        if (isReading && !isPaused) {
+            speakNext(runId);
+        }
+    };
+
+    speechSynthesis.speak(utterance);
+}
+
+startButton.addEventListener("click", function() {
+    if (!("speechSynthesis" in window)) {
+        statusElement.textContent = "المتصفح لا يدعم خاصية القراءة الصوتية.";
+        return;
+    }
+
+    speechSynthesis.cancel();
+    readingRun++;
+
+    prepareSpeech();
+    currentPart = 0;
+    isReading = true;
+    isPaused = false;
+
+    statusElement.textContent = "جارٍ قراءة الدرس...";
+    updateButtons();
+
+    speakNext(readingRun);
+});
+
+pauseButton.addEventListener("click", function() {
+    if (!isReading) return;
+
+    isPaused = true;
+    speechSynthesis.pause();
+
+    statusElement.textContent = "تم إيقاف القراءة مؤقتًا.";
+    updateButtons();
+});
+
+resumeButton.addEventListener("click", function() {
+    if (!isReading || !isPaused) return;
+
+    isPaused = false;
+    speechSynthesis.resume();
+
+    statusElement.textContent = "تمت متابعة القراءة.";
+    updateButtons();
+});
+
+stopButton.addEventListener("click", function() {
+    readingRun++;
+    speechSynthesis.cancel();
+
+    isReading = false;
+    isPaused = false;
+    currentPart = 0;
+
+    statusElement.textContent = "تم إيقاف القراءة.";
+    updateButtons();
+});
+
+window.addEventListener("beforeunload", function() {
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+});
+</script>
+
+</body>
+</html>
