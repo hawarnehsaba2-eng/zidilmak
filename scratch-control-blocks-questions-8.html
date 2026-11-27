@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسئلة الدرس الخامس: لبنات التحكم في سكراتش | زد علمك</title>
+<style>
+:root {
+    --green: #287a45;
+    --green-light: #e8f5e9;
+    --pink-light: #fff0f3;
+    --text: #263238;
+    --border: #d8e2dc;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f5f8f6;
+    color: var(--text);
+    line-height: 1.9;
+}
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+header {
+    background: var(--green);
+    color: white;
+    padding: 22px 15px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+header h1 {
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+header p {
+    margin: 0;
+    font-size: 17px;
+}
+h2 {
+    color: var(--green);
+    border-right: 5px solid var(--green);
+    padding-right: 12px;
+    margin-top: 30px;
+    font-size: 22px;
+}
+h3 {
+    color: #245f3a;
+    margin-top: 18px;
+}
+.question {
+    background: var(--pink-light);
+    border: 1px solid #f2d5dc;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+.answer {
+    background: var(--green-light);
+    border: 1px solid #c9e4ce;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 8px 0 22px;
+}
+.answer p:first-child {
+    margin-top: 0;
+}
+.answer p:last-child {
+    margin-bottom: 0;
+}
+.answer ul, .answer ol {
+    padding-right: 25px;
+}
+.code-line {
+    background: #fff;
+    border: 1px solid #dce8df;
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin: 7px 0;
+}
+.sub-question {
+    font-weight: bold;
+    margin-top: 16px;
+}
+.lesson-image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 16px auto;
+    border-radius: 10px;
+    border: 1px solid #d5ded8;
+}
+.image-caption {
+    text-align: center;
+    color: #60736a;
+    font-size: 14px;
+}
+.read-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin: 18px 0;
+}
+button {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 17px;
+    font-size: 15px;
+    cursor: pointer;
+}
+button:hover {
+    background: #1d6035;
+}
+footer {
+    text-align: center;
+    color: #66756c;
+    margin-top: 35px;
+    padding: 18px 8px;
+    border-top: 1px solid var(--border);
+}
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    header h1 {
+        font-size: 21px;
+    }
+    h2 {
+        font-size: 19px;
+    }
+    .question, .answer {
+        padding: 12px;
+    }
+    button {
+        flex: 1 1 40%;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <h1>أسئلة الدرس الخامس: لبنات التحكم في برمجية سكراتش</h1>
+    <p>المهارات الرقمية - الصف الثامن</p>
+</header>
+
+<div class="read-controls">
+    <button onclick="readPage()">قراءة الصفحة</button>
+    <button onclick="speechSynthesis.pause()">إيقاف مؤقت</button>
+    <button onclick="speechSynthesis.resume()">متابعة القراءة</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+<h2>أقيم تعلمي</h2>
+
+<h3>المعرفة: أوظف في هذا الدرس ما تعلمته من معارف في الإجابة عن الأسئلة الآتية:</h3>
+
+<div class="question">
+    السؤال الأول: أوضح الفرق بين حلقات التكرار مع إعطاء مثال لكل منها.
+</div>
+<div class="answer">
+    <p><strong>حلقة "كرر حتى" (Repeat Until):</strong> تستخدم هذه الحلقة لتكرار الأوامر حتى يتحقق شرط معين.</p>
+    <p><strong>حلقة "كرر باستمرار":</strong> تنفّذ الأوامر الموجودة داخلها بلا نهاية؛ مما يجعلها مثالية للعمليات المستمرة، مثل: إبقاء اللعبة قيد التشغيل، أو تحريك كائن باستمرار.</p>
+    <p><strong>حلقة "كرر ... مرة":</strong> تُستخدم لتكرار مجموعة أوامر لعدد محدد من المرات، وهي مناسبة إذا كان عدد التكرارات معلومًا مسبقًا.</p>
+</div>
+
+<div class="question">
+    السؤال الثاني: أبين أهمية الجمل الشرطية مع ذكر أمثلة عملية.
+</div>
+<div class="answer">
+    <p>تستخدم الجمل الشرطية لإضافة التفاعل في البرنامج، بحيث يتم تنفيذ أمر أو مجموعة أوامر عند تحقق الشرط، وعدم تنفيذ شيء أو تنفيذ أوامر أخرى في حال عدم تحقق الشرط.</p>
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣١٥٣٩.jpg" alt="صورة توضيحية للجمل الشرطية">
+</div>
+
+<div class="question">
+    السؤال الثالث: أحدد العبارات الصحيحة من العبارات الخطأ.
+</div>
+<div class="answer">
+    <ol>
+        <li>يمكن استخدام برمجية سكراتش لإضافة جمل برمجية تتكرر لعدد غير محدد من المرات باستخدام حلقة "كرر باستمرار".</li>
+        <li>يمكن إضافة جزء معدل من مشروع قديم إلى برنامج جديد في سكراتش.</li>
+        <li>من المهم توثيق أفكار الآخرين ومنتجاتهم في برنامجي للحفاظ على الملكية الفكرية.</li>
+        <li>يجب أن تنسب الأفكار والمصادر المستخدمة في برنامجي إلى أصحابها الأصليين للحفاظ على ملكيتهم الفكرية.</li>
+        <li>من الضروري فحص البرنامج باستمرار للتأكد من صحته وضمان عمله كما هو متوقع.</li>
+    </ol>
+</div>
+
+<h2>المهارات</h2>
+<p><strong>أوظف مهارات التفكير الناقد والتواصل الرقمي والبحث الرقمي في الإجابة عن الأسئلة الآتية:</strong></p>
+
+<div class="question">
+    السؤال الأول: أكتب المقاطع البرمجية لكل حالة من الحالات الآتية:
+</div>
+<div class="answer">
+
+    <p class="sub-question">(1) يتحرك كائن نحو كائن آخر، وعند لمسه تظهر رسالة «لقد وصلت!» ثم يبدأ حركة عكسية.</p>
+    <p><strong>اللبنات:</strong></p>
+    <div class="code-line">عند النقر على العلم الأخضر</div>
+    <div class="code-line">كرر حتى يلامس الكائن الآخر</div>
+    <div class="code-line">تحرك 10 خطوات</div>
+    <div class="code-line">قل «لقد وصلت!» لمدة 2 ثانية</div>
+    <div class="code-line">استدر 180 درجة</div>
+
+    <p class="sub-question">(2) كائن يدور بزاوية 15 درجة كل ثانية، وعند الضغط على مفتاح «السهم للأسفل» يتوقف الدوران.</p>
+    <div class="code-line">عند النقر على العلم الأخضر</div>
+    <div class="code-line">كرر باستمرار</div>
+    <div class="code-line">استدر 15 درجة</div>
+    <div class="code-line">انتظر 1 ثانية</div>
+    <p><strong>عند الضغط على مفتاح السهم للأسفل:</strong></p>
+    <div class="code-line">أوقف [الكل]</div>
+
+    <p class="sub-question">(3) كائن يتحرك لمدة 30 ثانية باستخدام متغير «الوقت المتبقي»، وإذا انتهى الوقت ولم يصل إلى الحافة تظهر رسالة «لقد انتهى الوقت!».</p>
+    <div class="code-line">عند النقر على العلم الأخضر</div>
+    <div class="code-line">اجعل الوقت المتبقي مساوياً لـ 30</div>
+    <div class="code-line">كرر حتى الوقت المتبقي = 0</div>
+    <div class="code-line">تحرك 10 خطوات</div>
+    <div class="code-line">غير الوقت المتبقي بمقدار -1</div>
+    <div class="code-line">انتظر 1 ثانية</div>
+    <div class="code-line">قل «لقد انتهى الوقت!»</div>
+
+    <p class="sub-question">(4) كائن يتحرك نحو المكافآت لجمعها مع زيادة النقاط، وإذا لمس عائقًا تظهر «خسرت!» ويتوقف البرنامج.</p>
+    <div class="code-line">عند النقر على العلم الأخضر</div>
+    <div class="code-line">اجعل [النقاط] مساوياً لـ 0</div>
+    <div class="code-line">كرر باستمرار</div>
+    <div class="code-line">اتجه نحو [المكافأة]</div>
+    <div class="code-line">تحرك 10 خطوات</div>
+    <div class="code-line">غير النقاط بمقدار 1 عند جمع المكافأة</div>
+    <div class="code-line">إذا كان يلامس [العائق]</div>
+    <div class="code-line">قل «خسرت!»</div>
+    <div class="code-line">أوقف [الكل]</div>
+
+    <p class="sub-question">(5) كائن يتحرك حسب مفتاح السهم المضغوط، ويعرض «تم تحريك الكائن!» عند الضغط على أي مفتاح سهم.</p>
+
+    <p><strong>السهم للأعلى:</strong></p>
+    <div class="code-line">عند ضغط مفتاح السهم للأعلى</div>
+    <div class="code-line">اتجه نحو 0</div>
+    <div class="code-line">تحرك 10 خطوات</div>
+    <div class="code-line">قل «تم تحريك الكائن!»</div>
+
+    <p><strong>السهم للأسفل:</strong></p>
+    <div class="code-line">عند ضغط مفتاح السهم للأسفل</div>
+    <div class="code-line">اتجه نحو 180</div>
+    <div class="code-line">تحرك 10 خطوات</div>
+    <div class="code-line">قل «تم تحريك الكائن!»</div>
+
+    <p><strong>السهم لليمين:</strong></p>
+    <div class="code-line">عند ضغط مفتاح السهم لليمين</div>
+    <div class="code-line">اتجه نحو 90</div>
+    <div class="code-line">تحرك 10 خطوات</div>
+    <div class="code-line">قل «تم تحريك الكائن!»</div>
+
+    <p><strong>السهم لليسار:</strong></p>
+    <div class="code-line">عند ضغط مفتاح السهم لليسار</div>
+    <div class="code-line">اتجه نحو 90</div>
+    <div class="code-line">تحرك 10 خطوات</div>
+    <div class="code-line">قل «تم تحريك الكائن!»</div>
+
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣١٥٣٩.jpg" alt="صورة المقاطع البرمجية">
+</div>
+
+<div class="question">
+    السؤال الثاني: أتبع المقاطع وأصف ناتج تنفيذها.
+</div>
+<div class="answer">
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣٥٥٢٤.jpg" alt="المقطع البرمجي الأول والثاني">
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣٥٥٤٠.jpg" alt="المقطع البرمجي الثالث">
+
+    <p class="sub-question">(1)</p>
+    <p>يبدأ الكائن من النقطة (0,0)، ويحدد نمط الدوران إلى لا دوران، ثم يتحرك باستمرار عددًا عشوائيًا من 1 إلى 3 خطوات، ويدور 120 درجة، وإذا وصل إلى الحافة فإنه يرتد عنها.</p>
+
+    <p class="sub-question">(2)</p>
+    <ul>
+        <li>عند الضغط على السهم للأعلى يتحرك الكائن 10 خطوات إلى الأعلى.</li>
+        <li>عند الضغط على السهم للأسفل يتحرك 10 خطوات إلى الأسفل.</li>
+        <li>عند الضغط على السهم لليمين يتحرك 10 خطوات إلى اليمين.</li>
+        <li>عند الضغط على السهم لليسار يتحرك 10 خطوات إلى اليسار.</li>
+    </ul>
+
+    <p class="sub-question">(3)</p>
+    <p>عند النقر على العلم الأخضر يبدأ النقاط = 0 ويظهر الكائن ويعرض رسالة</p>
+    <p>Click me to score points لمدة ثانيتين، ثم يختفي ويظهر مرة أخرى بشكل متكرر، ويتغير موقعه عشوائيًا على الشاشة. وعند النقر عليه تزداد النقاط بمقدار 1.</p>
+</div>
+
+<div class="question">
+    السؤال الثالث: أحدد الأخطاء في المقاطع البرمجية وأصححها.
+</div>
+<div class="answer">
+    <img class="lesson-image" src="images/IMG_٢٠٢٦١١٢٧_٢٣٥٩٥١.jpg" alt="المقاطع البرمجية المطلوب تصحيحها">
+
+    <p class="sub-question">(1)</p>
+    <p><strong>الخطأ:</strong> وضع حركة الكائن داخل حلقة «كرر باستمرار» مع تغيير الاتجاه والانتقال العشوائي قد يجعل الحركة غير مناسبة للمطلوب.</p>
+    <p><strong>التصحيح حسب المطلوب ترتيب الحركة يكون:</strong></p>
+    <div class="code-line">كرر باستمرار</div>
+    <div class="code-line">تحرك 10 خطوات</div>
+    <div class="code-line">استدر 15 درجة</div>
+    <div class="code-line">انزلق خلال 1 ثانية إلى موضع عشوائي</div>
+
+    <p class="sub-question">(2)</p>
+    <p><strong>الخطأ:</strong> الشرط مكتوب: 50 - المتغير، مع أن المتغير تم إعطاؤه القيمة 100.</p>
+    <p><strong>التصحيح:</strong></p>
+    <div class="code-line">اجعل الشرط: المتغير > 50</div>
+    <div class="code-line">ثم: تحرك 10 خطوات.</div>
+
+    <p class="sub-question">(3)</p>
+    <p><strong>يوجد خطآن:</strong></p>
+    <p>الخطأ الأول: حساب معدل العلامات قبل إعطاء قيم للعلامات.</p>
+    <p>الخطأ الثاني: العملية تجمع العلامات فقط ولا تحسب المعدل.</p>
+    <p><strong>التصحيح:</strong></p>
+    <p>أولاً:</p>
+    <div class="code-line">اجعل العلامة [1] = 50</div>
+    <div class="code-line">اجعل العلامة [2] = 70</div>
+    <div class="code-line">اجعل العلامة [3] = 95</div>
+    <p>ثم:</p>
+    <div class="code-line">اجعل معدل العلامات = (العلامة [1] + العلامة [2] + العلامة [3]) ÷ 3</div>
+    <p>أي أن المعدل = 71.67 تقريباً.</p>
+</div>
+
+<footer>
+    © 2026 زد علمك - جميع الحقوق محفوظة
+</footer>
+
+</div>
+
+<script>
+let speechUtterance;
+
+function readPage() {
+    stopReading();
+    const textContent = document.querySelector('.container').innerText;
+    speechUtterance = new SpeechSynthesisUtterance(textContent);
+    speechUtterance.lang = 'ar';
+    speechUtterance.rate = 0.9;
+    speechSynthesis.speak(speechUtterance);
+}
+
+function stopReading() {
+    speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
