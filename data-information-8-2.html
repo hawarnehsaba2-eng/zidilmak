@@ -1,1 +1,687 @@
 
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>البيانات والمعلومات - المهارات الرقمية الصف الثامن | زد علمك</title>
+
+<meta name="description" content="شرح درس البيانات والمعلومات للصف الثامن الفصل الدراسي الثاني، مع أسئلة وأجوبة وجدول الفرق بين البيانات والمعلومات.">
+
+<meta name="keywords" content="البيانات والمعلومات، المهارات الرقمية، الصف الثامن، الفصل الثاني، زد علمك">
+
+<style>
+:root {
+    --green: #287a45;
+    --green-dark: #1d5d34;
+    --green-light: #eaf5ed;
+    --question-bg: #e7f3ff;
+    --question-border: #5b9bd5;
+    --answer-bg: #fff8cf;
+    --answer-border: #e5c54a;
+    --text: #26332a;
+    --bg: #f5f7f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 2;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    background: linear-gradient(135deg, #287a45, #1d5d34);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.10);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 15px;
+}
+
+.lesson-title {
+    background: white;
+    border-right: 5px solid var(--green);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--green-dark);
+}
+
+.read-box {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.read-btn {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 24px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.read-btn:hover {
+    background: var(--green-dark);
+}
+
+.read-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.read-controls button {
+    background: white;
+    color: var(--green-dark);
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.section {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.06);
+}
+
+.section-title {
+    color: var(--green-dark);
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 2px solid #dcebdd;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+.question {
+    background: var(--question-bg);
+    border-right: 4px solid var(--question-border);
+    padding: 12px 14px;
+    border-radius: 9px;
+    margin-bottom: 9px;
+    font-weight: bold;
+    color: #205b91;
+}
+
+.answer {
+    background: var(--answer-bg);
+    border-right: 4px solid var(--answer-border);
+    padding: 12px 14px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    color: #51451d;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+    font-size: 14px;
+}
+
+th {
+    background: #168fbd;
+    color: white;
+    padding: 11px 8px;
+}
+
+td {
+    border: 1px solid #d8e0e4;
+    padding: 11px 9px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: #f0f6f9;
+}
+
+.figure-placeholder {
+    text-align: center;
+    padding: 10px;
+    margin: 18px 0;
+    color: #777;
+}
+
+.figure-caption {
+    color: #555;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.navigation a {
+    background: var(--green);
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.navigation a:hover {
+    background: var(--green-dark);
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 15px;
+    margin-top: 25px;
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .section {
+        padding: 13px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    td, th {
+        padding: 8px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>المهارات الرقمية</h1>
+    <p>الصف الثامن - الفصل الدراسي الثاني</p>
+    <p>موقع زد علمك التعليمي</p>
+</header>
+
+<div class="lesson-title">
+    الدرس الأول: البيانات والمعلومات
+    <br>
+    <small dir="ltr">Data and Information</small>
+</div>
+
+<div class="read-box">
+    <button class="read-btn" onclick="startReading()">
+        🔊 قراءة الدرس
+    </button>
+
+    <div class="read-controls">
+        <button onclick="pauseReading()">إيقاف مؤقت</button>
+        <button onclick="resumeReading()">متابعة القراءة</button>
+        <button onclick="stopReading()">إيقاف القراءة</button>
+    </div>
+</div>
+
+<!-- بداية محتوى الصفحة 11 -->
+
+<section class="section">
+
+    <div class="section-title">
+        أسئلة وأجوبة الدرس
+    </div>
+
+    <div class="question">
+        س1: ما المقصود بالبيانات (Data)؟
+    </div>
+
+    <div class="answer">
+        ج: هي مجموعة من الحقائق الأولية والعناصر غير المعالجة التي تجمع وتنظم لغرض معين.
+    </div>
+
+    <div class="question">
+        س2: ما الأشكال التي قد تكون عليها البيانات؟
+    </div>
+
+    <div class="answer">
+        ج: قد تكون البيانات أرقامًا، أو رموزًا، أو كلمات، أو صورًا، أو إشارات.
+    </div>
+
+    <div class="question">
+        س3: هل تحمل البيانات معنى واضحًا وحدها؟
+    </div>
+
+    <div class="answer">
+        ج: لا تحمل معنى واضحًا وحدها ما لم تتم معالجتها أو تحليلها.
+    </div>
+
+    <div class="question">
+        س4: ما المقصود بالمعلومات (Information)؟
+    </div>
+
+    <div class="answer">
+        ج: هي البيانات التي تم تنظيمها وتحليلها ومعالجتها على نحو يجعلها مفيدة وذات معنى، وتساعد في عمليات اتخاذ القرارات.
+    </div>
+
+    <!-- صورة رقم 1 -->
+
+    <div class="figure-caption">
+        الشكل (1-1): العلاقة بين البيانات والمعلومات
+    </div>
+
+    <div class="question">
+        س5: كيف تتحول البيانات إلى معلومات؟
+    </div>
+
+    <div class="answer">
+        ج: من خلال معالجة البيانات وتنظيمها وتحليلها.
+    </div>
+
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        الجدول (1-1): الفرق بين البيانات والمعلومات
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>البيانات</th>
+                <th>المعلومات</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>غير منظمة، وليس لها معنى</td>
+                <td>منظمة ولها معنى محدد</td>
+            </tr>
+
+            <tr>
+                <td>تعرض على شكل صور أو أرقام أو نصوص</td>
+                <td>تعرض من خلال التقارير والرسومات البيانية والمخططات</td>
+            </tr>
+
+            <tr>
+                <td>مستقلة بذاتها</td>
+                <td>تعتمد على البيانات</td>
+            </tr>
+
+            <tr>
+                <td>يحصل عليها من إدخالات المستخدمين أو أنظمة محوسبة</td>
+                <td>يحصل عليها من معالجة البيانات</td>
+            </tr>
+        </tbody>
+    </table>
+
+</section>
+
+<!-- نهاية محتوى الصفحة 11 -->
+
+
+
+
+
+
+<!-- الصفحة 12 -->
+
+<section class="section">
+
+    <div class="section-title">
+        أمثلة على معالجة البيانات وتحويلها إلى معلومات
+    </div>
+
+    <div class="example">
+        <div class="example-title">مثال 1: بيانات الطقس</div>
+
+        يوضح الشكل (2-1-أ) البيانات لدرجة الحرارة ومتوسط هطول الأمطار حسب دائرة الأرصاد على مدار ثلاثة أشهر، فهي بيانات أولية لا تحمل معنى واضحًا، ولا تقدم إجابة حول تأثيرها في الطقس حتى تتم معالجتها وتحليلها. وعند تحليل هذه البيانات ومعالجتها يمكن استخلاص معلومات حول كيفية تأثيرها في تغيرات الطقس، مما يتيح تقديم توقعات مستقبلية بناءً على المعلومات المستخرجة.
+    </div>
+
+    <!-- صورة رقم 2 -->
+
+    <div class="figure-caption">
+        الشكل (2-1-أ): بيانات درجة الحرارة ومتوسط هطول الأمطار
+    </div>
+
+    <!-- صورة رقم 3 -->
+
+    <div class="figure-caption">
+        الشكل (2-1-ب): جدول بيانات الطقس المستخلصة
+    </div>
+
+    <div class="answer">
+        لتحويل البيانات إلى معلومات نحتاج إلى معالجتها، ثم نحتاج إلى تقديم البيانات المعالجة في مضمون أو سياق يكون ذا معنى للشخص الذي يتلقاها، وقد يختلف المعنى وفقًا لاختلاف السياق.
+    </div>
+
+    <div class="example">
+        <div class="example-title">مثال 2: العلامات</div>
+
+        لنتأمل البيانات الآتية:
+
+        <strong>51، 77، 58، 82، 64، 70</strong>
+
+        هل يمكن توقع دلالة هذه الأرقام؟ قد تكون علامات أو درجات حرارة أو أوزانًا أو غير ذلك. أما إذا عُرضت البيانات وفق سياق تعليمي، فسنستنتج أنها تعبر عن علامات الطلبة، وهي بهذه الصورة لا تعطي معنى محددًا يمكن الاستفادة منه في اتخاذ القرارات.
+
+        في حين أن المعلومات التي يمكن استخلاصها من هذه البيانات، كما هو مبين في الشكل (2-2)، لها معنى ومضمون مفيد، يمكن استخدامها في اتخاذ القرارات وحل المشكلات.
+    </div>
+
+    <!-- صورة رقم 4 -->
+
+    <div class="figure-caption">
+        الشكل (2-2): المعلومات المستخلصة من البيانات
+    </div>
+
+    <div class="question">
+        س6: ماذا يوضح الشكل (2-1-أ)؟
+    </div>
+
+    <div class="answer">
+        ج: يوضح البيانات لدرجة الحرارة ومتوسط هطول الأمطار حسب دائرة الأرصاد على مدار ثلاثة أشهر.
+    </div>
+
+    <div class="question">
+        س7: لماذا لا تحمل البيانات الأولية معنى واضحًا؟
+    </div>
+
+    <div class="answer">
+        ج: لأنها لا تقدم إجابة حول تأثيرها في الطقس حتى تتم معالجتها وتحليلها.
+    </div>
+
+    <div class="question">
+        س8: ما المعلومات التي يمكن استخلاصها بعد معالجة بيانات الطقس؟
+    </div>
+
+    <div class="answer">
+        ج: يمكن استخلاص معلومات حول كيفية تأثيرها في تغيرات الطقس، مما يتيح تقديم توقعات مستقبلية بناءً على المعلومات المستخرجة.
+    </div>
+
+    <div class="question">
+        س9: ماذا يوضح الشكل (2-1-ب)؟
+    </div>
+
+    <div class="answer">
+        ج: يوضح جدولًا للطقس المستخلص من البيانات:
+
+        <table>
+            <thead>
+                <tr>
+                    <th>الشهر</th>
+                    <th>الطقس</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>شباط</td>
+                    <td>ممطر</td>
+                </tr>
+                <tr>
+                    <td>آذار</td>
+                    <td>مشمس جزئيًا</td>
+                </tr>
+                <tr>
+                    <td>نيسان</td>
+                    <td>مشمس</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="question">
+        س10: ماذا نحتاج لتحويل البيانات إلى معلومات؟
+    </div>
+
+    <div class="answer">
+        ج: نحتاج إلى معالجتها، ثم تقديم البيانات المعالجة في مضمون أو سياق يكون ذا معنى للشخص الذي يتلقاها، وقد يختلف المعنى وفقًا لاختلاف السياق.
+    </div>
+
+    <div class="question">
+        س11: هل يمكن توقع دلالة الأرقام الآتية: 51، 77، 58، 82، 64، 70؟
+    </div>
+
+    <div class="answer">
+        ج: لا يمكن توقع دلالتها؛ فقد تكون علامات أو درجات حرارة أو أوزانًا أو غير ذلك.
+    </div>
+
+    <div class="question">
+        س12: ماذا نستنتج إذا عُرضت هذه البيانات وفق سياق تعليمي؟
+    </div>
+
+    <div class="answer">
+        ج: نستنتج أنها تعبر عن علامات الطلبة، وهي بهذه الصورة لا تعطي معنى محددًا يمكن الاستفادة منه في اتخاذ القرارات.
+    </div>
+
+    <div class="question">
+        س13: ما المعلومات التي يمكن استخلاصها من علامات الطلبة؟
+    </div>
+
+    <div class="answer">
+        ج: متوسط العلامات هو 67، ويمكننا الآن أن نقول إن الطالب الأول كان سيئًا بشكل خاص في الاختبار لأن علامته (51) كانت أقل بكثير من العلامة المتوسطة.
+    </div>
+
+</section>
+
+
+
+
+<!-- استكمال أنواع البيانات - الصفحة 13 -->
+
+<div class="question">
+    س22: ما المقصود بالبيانات الصوتية؟
+</div>
+<div class="answer">
+    ج: هي البيانات المسموعة مثل المقاطع الصوتية والموسيقى والتسجيلات الصوتية.
+</div>
+
+<div class="question">
+    س23: ما المقصود ببيانات فيديو؟
+</div>
+<div class="answer">
+    ج: هي بيانات تتكون من سلسلة من الصور المتحركة والتأثيرات الصوتية.
+</div>
+
+<div class="question">
+    س24: ما المقصود ببيانات الشبكات؟
+</div>
+<div class="answer">
+    ج: بيانات تشمل محتويات منصات التواصل الاجتماعي، مثل التعليقات والمشاركات.
+</div>
+
+<div class="question">
+    س25: ما المقصود بالبيانات الجغرافية؟
+</div>
+<div class="answer">
+    ج: بيانات تتعلق بالمواقع الجغرافية والخرائط، مثل الإحداثيات للموقع الجغرافي.
+</div>
+
+
+<!-- الصفحة 14 -->
+
+<!-- صندوق أبحث -->
+
+<div style="
+    background:#f1f8ed;
+    border:2px solid #75ad58;
+    border-radius:12px;
+    overflow:hidden;
+    margin:22px 0;
+">
+
+    <div style="
+        background:#70ae53;
+        color:white;
+        text-align:center;
+        padding:10px;
+        font-weight:bold;
+        font-size:18px;
+    ">
+        🔍 أبحث
+    </div>
+
+    <div style="padding:15px; line-height:2;">
+
+        <strong>أنواع أخرى للبيانات غير المذكورة في الدرس:</strong>
+
+        <p>
+            1. <strong>بيانات المستشعرات:</strong>
+            مثل بيانات درجة الحرارة والرطوبة وسرعة الرياح.
+        </p>
+
+        <p>
+            2. <strong>بيانات المعاملات:</strong>
+            مثل سجلات المبيعات والمشتريات والمدفوعات.
+        </p>
+
+        <p>
+            3. <strong>بيانات السجلات:</strong>
+            مثل سجلات الدخول إلى المواقع والأخطاء البرمجية.
+        </p>
+
+        <p>
+            يمكن مشاركة هذه الأمثلة مع الزملاء من خلال اللوح التفاعلي الرقمي للصف.
+        </p>
+
+    </div>
+</div>
+
+
+<!-- صندوق الإضاءة -->
+
+<div style="
+    background:#fff9e6;
+    border:2px solid #e5b52b;
+    border-radius:12px;
+    overflow:hidden;
+    margin:22px 0;
+">
+
+    <div style="
+        background:#e5b52b;
+        color:white;
+        text-align:center;
+        padding:10px;
+        font-weight:bold;
+        font-size:18px;
+    ">
+        💡 إضاءة
+    </div>
+
+    <div style="
+        padding:15px;
+        line-height:2;
+        color:#51451d;
+    ">
+        تعمل أجهزة الحاسوب بالطاقة الكهربائية، لذا فإن مكوناتها الداخلية يمكنها تمييز حالتين فقط، وهما حالة وجود جهد منخفض أو حالة وجود جهد مرتفع، حيث إن البيانات تحفظ داخل أجهزة حاسوب مبنية على نظام العد الثنائي (Binary System) الذي يستخدم رقمين فقط: (0) ويشير إلى حالة الجهد المنخفض، و(1) ويشير إلى حالة الجهد المرتفع، وتمثل البيانات المختلفة على شكل سلسلة من الرموز الثنائية (0 و1).
+    </div>
+
+</div>
+
+
+
+<div class="navigation">
+    <a href="digital-skills-8-term2.html">العودة إلى فهرس الدروس</a>
+</div>
+
+<footer>
+    © 2026 زد علمك - جميع الحقوق محفوظة
+</footer>
+
+</div>
+
+<script>
+let speech;
+
+function startReading() {
+    if (!('speechSynthesis' in window)) {
+        alert('المتصفح لا يدعم خاصية قراءة النصوص.');
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const content = document.querySelectorAll(
+        '.lesson-title, .section-title, .question, .answer, .figure-caption'
+    );
+
+    let text = '';
+
+    content.forEach(element => {
+        text += element.innerText + '. ';
+    });
+
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = 'ar-SA';
+    speech.rate = 0.9;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+function pauseReading() {
+    if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+    }
+}
+
+function resumeReading() {
+    if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+    }
+}
+
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>
